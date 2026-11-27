@@ -1,17 +1,25 @@
-CXXFLAGS =	-g3 -Wall -fmessage-length=0 #-Werror
+CXX = g++
+CXXFLAGS = -std=c++11 -Wall -Wextra -Iinclude
 
-OBJS =		 util.o game.o helpers.o MyGame.o Leaderboard.o Player.o Timer.o Board.o Car.o Driver.o DeliveryDriver.o TaxiDriver.o
+SRCS = src/util.cpp src/game.cpp src/helpers.cpp src/MyGame.cpp \
+       src/Leaderboard.cpp src/Player.cpp src/Timer.cpp src/Board.cpp \
+       src/Car.cpp src/Driver.cpp src/DeliveryDriver.cpp src/TaxiDriver.cpp \
+       src/SoundManager.cpp src/win32_glut.cpp
 
-LIBS = -L/usr/X11R6/lib -L/sw/lib -L/usr/sww/lib -L/usr/sww/bin -L/usr/sww/pkg/Mesa/lib -lglut -lGLU -lGL -lX11 -lfreeimage -pthread
+ifeq ($(OS),Windows_NT)
+    TARGET = rush_hour.exe
+    LIBS = -lopengl32 -lglu32 -lgdi32 -lwinmm
+    RM = del /Q
+else
+    TARGET = rush_hour
+    LIBS = -lglut -lGLU -lGL -lX11 -pthread
+    RM = rm -f
+endif
 
+all: $(TARGET)
 
-TARGET =	game
-
-
-$(TARGET):	$(OBJS) 
-	$(CXX) -o $(TARGET) $(OBJS) $(LIBS)
-
-all:	$(TARGET)
+$(TARGET): $(SRCS)
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(SRCS) $(LIBS)
 
 clean:
-	rm -f $(OBJS) $(TARGET)
+	$(RM) $(TARGET)

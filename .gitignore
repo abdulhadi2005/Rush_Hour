@@ -1,14 +1,16 @@
-/game.o
-/util.o
-/helpers.o
-/MyGame.o
-/Leaderbord.o
-/Player.o
-/Timer.o
-/Board.o
-/Car.o
-/Driver.o
-/DeliveryDriver.o
-/TaxiDriver.o
+# Compiled binaries and object files
+*.o
+*.exe
+rush_hour
 
-/scores.bin
+# Runtime generated highscores (optional, keep if you want sample scores)
+# highscores.txt
+
+# IDE / OS files
+.vscode/
+.settings/
+.project
+.cproject
+*.log
+Thumbs.db
+.DS_Store
